@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Birthday Surprise 💖</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffb6c1, #ffd1dc, #87cefa);
+    background-size: 400% 400%;
+    animation: gradientMove 8s ease infinite;
+    font-family: "Poppins", sans-serif;
+    color: #fff;
+    text-align: center;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+h1 {
+    font-size: 3em;
+    color: gold;
+    text-shadow: 0 0 20px #fff, 0 0 40px #ff69b4;
+}
+
+#message {
+    font-size: 1.6em;
+    margin: 25px;
+    min-height: 60px;
+}
+
+#countdown {
+    font-size: 2em;
+    margin: 20px;
+    color: #fff;
+    text-shadow: 0 0 10px #ff69b4;
+}
+
+button {
+    background: #ff69b4;
+    border: none;
+    color: white;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 1.3em;
+    cursor: pointer;
+    box-shadow: 0 0 20px #fff;
+    transition: transform 0.2s;
+}
+
+button:hover { transform: scale(1.1); }
+
+/* Floating emoji animation */
+.emoji {
+    position: absolute;
+    font-size: 2.5em;
+    animation: floatUp 3s linear forwards;
+}
+@keyframes floatUp {
+    0% {opacity: 0; transform: translateY(0);}
+    50% {opacity: 1;}
+    100% {opacity: 0; transform: translateY(-250px);}
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: gold;
+    animation: fall 3s linear forwards;
+}
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1 id="title">🎂 Birthday Countdown 🎂</h1>
+<div id="countdown"></div>
+<div id="message">Get ready for the surprise 💖✨</div>
+<button id="startButton" onclick="manualStart()" style="display:none;">Open Surprise 🎁</button>
+
+<!-- Romantic background music (royalty-free, similar to Ed Sheeran's Perfect) -->
+<audio id="music" src="https://cdn.pixabay.com/audio/2024/02/14/audio_458f47b693.mp3"></audio>
+
+<script>
+const targetDate = new Date("Oct 16, 2025 00:00:00").getTime();
+const countdownDiv = document.getElementById("countdown");
+const messageDiv = document.getElementById("message");
+const startButton = document.getElementById("startButton");
+const music = document.getElementById("music");
+
+const surprises = [
+    "🎂 You deserve the sweetest cake and the happiest day ever!",
+    "💖 My heart celebrates your birthday more than you do!",
+    "🎈 Balloons are floating high—just like my love for you!",
+    "🌟 You light up every day like the stars in my sky!",
+    "✨ You're the sparkle that makes life magical!",
+    "🍫 You're sweeter than all the chocolates combined!",
+    "🎁 Every day with you feels like a gift. Happy Birthday!"
+];
+
+// Countdown Timer
+const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance > 0) {
+        const days = Math.floor(distance / (1000*60*60*24));
+        const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+        const mins = Math.floor((distance % (1000*60*60)) / (1000*60));
+        const secs = Math.floor((distance % (1000*60)) / 1000);
+        countdownDiv.innerHTML = `${days}d ${hours}h ${mins}m ${secs}s`;
+    } else {
+        clearInterval(timer);
+        startSurprise();
+    }
+}, 1000);
+
+// Surprise Activation
+function startSurprise() {
+    document.getElementById("title").innerText = "🎉 Happy Birthday Akhil 🎉";
+    countdownDiv.style.display = "none";
+    startButton.style.display = "inline-block";
+    messageDiv.innerText = "It's time to open your special surprise 💖🎁";
+    showSurprise(); // Auto start at midnight
+}
+
+function manualStart() {
+    showSurprise();
+}
+
+function showSurprise() {
+    music.currentTime = 0;
+    music.play();
+
+    messageDiv.innerText = surprises[Math.floor(Math.random() * surprises.length)];
+
+    for (let i = 0; i < 6; i++) createEmoji(["🎂","💖","🎈","✨","🌟","🎁","🍫"][Math.floor(Math.random()*7)]);
+    for (let i = 0; i < 25; i++) createConfetti();
+}
+
+function createEmoji(icon) {
+    const emoji = document.createElement("div");
+    emoji.classList.add("emoji");
+    emoji.innerText = icon;
+    emoji.style.left = Math.random() * window.innerWidth + "px";
+    emoji.style.bottom = "0px";
+    document.body.appendChild(emoji);
+    setTimeout(() => emoji.remove(), 3000);
+}
+
+function createConfetti() {
+    const conf = document.createElement("div");
+    conf.classList.add("confetti");
+    conf.style.left = Math.random() * window.innerWidth + "px";
+    conf.style.background = ["#ff0","#f0f","#0ff","#fff","#ffa500"][Math.floor(Math.random()*5)];
+    document.body.appendChild(conf);
+    setTimeout(() => conf.remove(), 3000);
+}
+</script>
+
+</body>
+</html>
